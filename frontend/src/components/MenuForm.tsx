@@ -4,7 +4,6 @@ import axios from "axios";
 import { BASE_URL } from "../constants/constants";
 
 interface MenuFormProps {
-  fetchMenu: () => Promise<void>;
   edtingMenu: MenuType | undefined;
   setEdtingMenu: React.Dispatch<React.SetStateAction<MenuType | undefined>>;
 }
@@ -15,11 +14,7 @@ interface MenuFormState {
   image: string | File | undefined | null;
 }
 
-const MenuForm: React.FC<MenuFormProps> = ({
-  fetchMenu,
-  edtingMenu,
-  setEdtingMenu,
-}) => {
+const MenuForm: React.FC<MenuFormProps> = ({ edtingMenu, setEdtingMenu }) => {
   const [form, setForm] = useState<MenuFormState>({
     name: "",
     price: 0,
@@ -56,7 +51,7 @@ const MenuForm: React.FC<MenuFormProps> = ({
 
     if (edtingMenu && edtingMenu._id) {
       await axios.put(`${BASE_URL}/menu/${edtingMenu._id}`, formData);
-      setEdtingMenu(null);
+      setEdtingMenu(undefined);
     } else {
       await axios.post(`${BASE_URL}/menu`, formData);
     }

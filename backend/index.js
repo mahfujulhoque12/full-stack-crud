@@ -3,8 +3,9 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import studentRoutes from "./routes/studentRoutes.js";
-import desRoute from './routes/desRoute.js'
-import menuRoutes from "./routes/menuRoutes.js"
+import desRoute from "./routes/desRoute.js";
+import menuRoutes from "./routes/menuRoutes.js";
+import houseRoute from "./routes/houseRoute.js";
 
 dotenv.config();
 const app = express();
@@ -17,7 +18,8 @@ app.use("/uploads", express.static("uploads"));
 // Routes
 app.use("/students", studentRoutes);
 app.use("/des", desRoute);
-app.use("/menu",menuRoutes)
+app.use("/menu", menuRoutes);
+app.use("/house", houseRoute);
 
 // DB Connection
 mongoose

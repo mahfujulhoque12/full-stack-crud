@@ -19,11 +19,7 @@ const Menu: React.FC<MenuType> = () => {
   }, []);
   return (
     <div>
-      <MenuForm
-        fetchMenu={fetchMenu}
-        edtingMenu={edtingMenu}
-        setEdtingMenu={setEdtingMenu}
-      />
+      <MenuForm edtingMenu={edtingMenu} setEdtingMenu={setEdtingMenu} />
       <MenuCard
         menuData={menuData}
         setEdtingMenu={setEdtingMenu}
