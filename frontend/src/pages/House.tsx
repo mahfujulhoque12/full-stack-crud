@@ -14,12 +14,18 @@ const House: React.FC<MenuType> = () => {
     const res = await axios.get(`${BASE_URL}/house`);
     setData(res.data.data);
   };
+
   useEffect(() => {
     fetchData();
   }, []);
+
   return (
     <div>
-      <HouseForm setEdidData={setEdidData} editData={editData} />
+      <HouseForm
+        setEdidData={setEdidData}
+        editData={editData}
+        fetchData={fetchData}
+      />
       <HouseCard data={data} fetchData={fetchData} setEdidData={setEdidData} />
     </div>
   );
